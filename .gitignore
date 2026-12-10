@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+# Dados do CASAS (baixar e gerar localmente)
+atmo1.csv
+processed/

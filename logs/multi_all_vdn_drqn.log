@@ -1,0 +1,150 @@
+nohup: ignoring input
+Device: cuda
+Train env: HomeEnvironment(zones=[office(16 ações), private_a(12 ações), private_b(10 ações), service(12 ações), social(16 ações), transition(14 ações)], episodes=186)
+Val env:   HomeEnvironment(zones=[office(16 ações), private_a(12 ações), private_b(10 ações), service(12 ações), social(16 ações), transition(14 ações)], episodes=40)
+Test env:  HomeEnvironment(zones=[office(16 ações), private_a(12 ações), private_b(10 ações), service(12 ações), social(16 ações), transition(14 ações)], episodes=40)
+Episodes: train=186, val=40, test=40
+
+============================================================
+  TREINAMENTO MULTI-AGENTE MADRQN-IL
+============================================================
+  Zonas:    ['office', 'private_a', 'private_b', 'service', 'social', 'transition']
+    office: obs_dim=21, n_actions=16
+    private_a: obs_dim=17, n_actions=12
+    private_b: obs_dim=15, n_actions=10
+    service: obs_dim=17, n_actions=12
+    social: obs_dim=21, n_actions=16
+    transition: obs_dim=19, n_actions=14
+  State dim (global): 110
+  Episódios: train=186, val=40, test=40
+  Epochs:   50 (max)
+  Early stop: patience=5, min_delta=0.001, min_epochs=10
+  Device:   cuda
+  Arquitetura: DRQN
+  Supervisor: vdn | lr=5e-05, grad_clip=0.5, freq=5, warmup=0
+============================================================
+
+Epoch   1/50 | ε=0.588 | train_l=4.3004 | val_l=4.2767 | gap=-0.0237 (-0.6%) | sup[active]=10.8126 | acc=0.270
+  office         : train_l=8.2572 val_l=6.7154 gap=-1.5418 acc=0.228
+  private_a      : train_l=4.8018 val_l=5.1987 gap=+0.3970 acc=0.293
+  private_b      : train_l=1.9612 val_l=2.7328 gap=+0.7717 acc=0.291
+  service        : train_l=3.5972 val_l=3.6991 gap=+0.1020 acc=0.271
+  social         : train_l=3.9117 val_l=3.7900 gap=-0.1217 acc=0.253
+  transition     : train_l=2.8633 val_l=2.9181 gap=+0.0548 acc=0.254
+  → val_loss=4.2767 ★ (best=4.2767 @ep1, patience=0/5)
+Epoch   2/50 | ε=0.576 | train_l=4.5383 | val_l=4.4478 | gap=-0.0905 (-2.0%) | sup[active]=13.5878 | acc=0.263
+  office         : train_l=8.3526 val_l=6.7609 gap=-1.5916 acc=0.241
+  private_a      : train_l=5.1978 val_l=5.4944 gap=+0.2966 acc=0.269
+  private_b      : train_l=2.9141 val_l=3.9784 gap=+1.0643 acc=0.309
+  service        : train_l=3.5620 val_l=3.5532 gap=-0.0087 acc=0.269
+  social         : train_l=4.2375 val_l=4.1306 gap=-0.1069 acc=0.248
+  transition     : train_l=3.5018 val_l=3.5948 gap=+0.0930 acc=0.259
+  → val_loss=4.4478 (best=4.2767 @ep1, patience=1/5)
+Epoch   3/50 | ε=0.565 | train_l=4.4560 | val_l=4.4460 | gap=-0.0100 (-0.2%) | sup[active]=20.2723 | acc=0.260
+  office         : train_l=9.2026 val_l=7.3410 gap=-1.8616 acc=0.240
+  private_a      : train_l=4.6826 val_l=4.9233 gap=+0.2407 acc=0.261
+  private_b      : train_l=3.3059 val_l=4.5466 gap=+1.2407 acc=0.321
+  service        : train_l=3.0909 val_l=3.2304 gap=+0.1394 acc=0.269
+  social         : train_l=5.4661 val_l=5.4789 gap=+0.0127 acc=0.242
+  transition     : train_l=3.4942 val_l=3.6511 gap=+0.1569 acc=0.256
+  → val_loss=4.4460 (best=4.2767 @ep1, patience=2/5)
+Epoch   4/50 | ε=0.553 | train_l=4.2658 | val_l=4.1812 | gap=-0.0845 (-2.0%) | sup[active]=19.4774 | acc=0.259
+  office         : train_l=9.4968 val_l=7.1815 gap=-2.3153 acc=0.231
+  private_a      : train_l=3.9594 val_l=4.1970 gap=+0.2376 acc=0.269
+  private_b      : train_l=4.9296 val_l=6.7929 gap=+1.8634 acc=0.330
+  service        : train_l=3.0534 val_l=3.0645 gap=+0.0110 acc=0.266
+  social         : train_l=4.9386 val_l=4.9993 gap=+0.0607 acc=0.236
+  transition     : train_l=4.1195 val_l=4.1818 gap=+0.0622 acc=0.251
+  → val_loss=4.1812 ★ (best=4.1812 @ep4, patience=0/5)
+Epoch   5/50 | ε=0.542 | train_l=4.6109 | val_l=4.6970 | gap=+0.0861 (+1.9%) | sup[active]=25.1466 | acc=0.260
+  office         : train_l=7.5947 val_l=5.7894 gap=-1.8053 acc=0.225
+  private_a      : train_l=4.4309 val_l=4.8028 gap=+0.3719 acc=0.270
+  private_b      : train_l=5.8253 val_l=9.7101 gap=+3.8848 acc=0.341
+  service        : train_l=4.0474 val_l=4.2252 gap=+0.1779 acc=0.263
+  social         : train_l=5.0824 val_l=5.0323 gap=-0.0501 acc=0.246
+  transition     : train_l=3.9192 val_l=4.3056 gap=+0.3864 acc=0.258
+  → val_loss=4.6970 (best=4.1812 @ep4, patience=1/5)
+Epoch   6/50 | ε=0.532 | train_l=5.4322 | val_l=5.6371 | gap=+0.2049 (+3.8%) | sup[active]=33.7819 | acc=0.260
+  office         : train_l=8.6193 val_l=7.4040 gap=-1.2153 acc=0.226
+  private_a      : train_l=5.0213 val_l=5.3592 gap=+0.3379 acc=0.258
+  private_b      : train_l=5.7816 val_l=8.3567 gap=+2.5750 acc=0.339
+  service        : train_l=5.0447 val_l=5.4510 gap=+0.4063 acc=0.272
+  social         : train_l=5.4438 val_l=5.2199 gap=-0.2239 acc=0.252
+  transition     : train_l=5.2968 val_l=5.9362 gap=+0.6394 acc=0.253
+  → val_loss=5.6371 (best=4.1812 @ep4, patience=2/5)
+Epoch   7/50 | ε=0.521 | train_l=4.9526 | val_l=5.1079 | gap=+0.1553 (+3.1%) | sup[active]=34.1413 | acc=0.262
+  office         : train_l=7.1539 val_l=5.5690 gap=-1.5849 acc=0.232
+  private_a      : train_l=4.7141 val_l=5.0973 gap=+0.3831 acc=0.264
+  private_b      : train_l=5.6214 val_l=8.3094 gap=+2.6880 acc=0.343
+  service        : train_l=3.8338 val_l=4.0324 gap=+0.1986 acc=0.264
+  social         : train_l=6.5622 val_l=6.5351 gap=-0.0271 acc=0.264
+  transition     : train_l=5.5277 val_l=6.0556 gap=+0.5279 acc=0.259
+  → val_loss=5.1079 (best=4.1812 @ep4, patience=3/5)
+Epoch   8/50 | ε=0.510 | train_l=5.1177 | val_l=5.2919 | gap=+0.1743 (+3.4%) | sup[active]=56.0397 | acc=0.251
+  office         : train_l=6.6198 val_l=5.6074 gap=-1.0124 acc=0.239
+  private_a      : train_l=5.1954 val_l=5.5430 gap=+0.3475 acc=0.261
+  private_b      : train_l=5.2653 val_l=8.1281 gap=+2.8628 acc=0.348
+  service        : train_l=4.3879 val_l=4.7756 gap=+0.3877 acc=0.232
+  social         : train_l=5.4456 val_l=5.2348 gap=-0.2108 acc=0.268
+  transition     : train_l=5.7247 val_l=5.9852 gap=+0.2605 acc=0.271
+  → val_loss=5.2919 (best=4.1812 @ep4, patience=4/5)
+Epoch   9/50 | ε=0.500 | train_l=4.9734 | val_l=4.9973 | gap=+0.0239 (+0.5%) | sup[active]=36.7417 | acc=0.262
+  office         : train_l=6.5945 val_l=5.3027 gap=-1.2918 acc=0.240
+  private_a      : train_l=5.6874 val_l=5.9424 gap=+0.2550 acc=0.260
+  private_b      : train_l=6.0897 val_l=8.7282 gap=+2.6385 acc=0.347
+  service        : train_l=3.3792 val_l=3.4626 gap=+0.0834 acc=0.263
+  social         : train_l=6.7961 val_l=6.7278 gap=-0.0683 acc=0.276
+  transition     : train_l=4.6415 val_l=4.8232 gap=+0.1817 acc=0.262
+  → val_loss=4.9973 (best=4.1812 @ep4, patience=5/5)
+Epoch  10/50 | ε=0.490 | train_l=4.5239 | val_l=4.5063 | gap=-0.0176 (-0.4%) | sup[active]=25.2195 | acc=0.274
+  office         : train_l=6.6831 val_l=5.0639 gap=-1.6192 acc=0.236
+  private_a      : train_l=5.3948 val_l=5.6695 gap=+0.2747 acc=0.274
+  private_b      : train_l=6.1044 val_l=9.0706 gap=+2.9662 acc=0.355
+  service        : train_l=2.8900 val_l=2.9386 gap=+0.0486 acc=0.279
+  social         : train_l=5.2623 val_l=5.0658 gap=-0.1965 acc=0.282
+  transition     : train_l=4.7688 val_l=5.2705 gap=+0.5017 acc=0.269
+  → val_loss=4.5063 (best=4.1812 @ep4, patience=6/5)
+
+Early stopping na epoch 10 (val_loss não melhorou por 5 epochs)
+
+============================================================
+  ANÁLISE DE OVERFITTING
+============================================================
+  Epoch  train_loss   val_loss        gap     gap%   sup_loss
+  ----- ----------- ---------- ---------- -------- ----------
+      1      4.3004     4.2767    -0.0237    -0.6%    10.8126
+      2      4.5383     4.4478    -0.0905    -2.0%    13.5878
+      3      4.4560     4.4460    -0.0100    -0.2%    20.2723
+      4      4.2658     4.1812    -0.0845    -2.0%    19.4774 ★
+      5      4.6109     4.6970    +0.0861    +1.9%    25.1466
+      6      5.4322     5.6371    +0.2049    +3.8%    33.7819
+      7      4.9526     5.1079    +0.1553    +3.1%    34.1413
+      8      5.1177     5.2919    +0.1743    +3.4%    56.0397
+      9      4.9734     4.9973    +0.0239    +0.5%    36.7417
+     10      4.5239     4.5063    -0.0176    -0.4%    25.2195
+
+  Gap médio (início): -0.0414
+  Gap médio (final):  +0.0602
+  Tendência do gap:   +0.1016 ✓ Estável
+
+============================================================
+  AVALIAÇÃO FINAL NO TESTE (modelo da epoch 4)
+============================================================
+  Accuracy:            0.6530
+  Macro Precision:     0.3462
+  Macro Recall:        0.3402
+  Macro F1-Score:      0.3152
+  Weighted Precision:  0.6117
+  Weighted Recall:     0.6530
+  Weighted F1-Score:   0.6038
+  Total steps:         315,158
+
+  office         : acc=0.4930 w_f1=0.4450 m_f1=0.2542 (17,232/34,956)
+  private_a      : acc=0.6929 w_f1=0.6587 m_f1=0.4008 (57,620/83,154)
+  private_b      : acc=0.7264 w_f1=0.6224 m_f1=0.2398 (2,806/3,863)
+  service        : acc=0.6707 w_f1=0.6175 m_f1=0.4754 (80,783/120,440)
+  social         : acc=0.6340 w_f1=0.5841 m_f1=0.2730 (26,087/41,144)
+  transition     : acc=0.6733 w_f1=0.6058 m_f1=0.2715 (21,277/31,601)
+
+  Supervisor (vdn) steps totais: 370
+============================================================
